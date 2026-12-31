@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Wrapped — אסף זמיר | תל אביב-יפו</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alef:wght@700&family=Assistant:wght@600;700;800&family=Heebo:wght@500;700;800;900&family=IBM+Plex+Sans+Hebrew:wght@500;600;700&family=Noto+Sans+Hebrew:wght@700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+  <style>
+    :root {
+      --font-he: 'Heebo', sans-serif;
+      --font-en: 'Space Grotesk', sans-serif;
+      --bg: #0A0A0C;
+      --sp-green: #1ED760;
+      --sp-lime: #D2FF00;
+      --sp-black: #121212;
+      --sp-yellow: #FFC800;
+      --sp-orange: #FF5500;
+      --sp-pink: #FF3B9A;
+      --sp-blue: #234BFF;
+      --sp-red: #FF2E2E;
+      --card-w: 380px;
+      --card-h: 675px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 20% 10%, rgba(30, 215, 96, 0.12), transparent 38%),
+        radial-gradient(circle at 80% 90%, rgba(255, 59, 154, 0.12), transparent 40%),
+        var(--bg);
+      color: #F4F4F5;
+      font-family: var(--font-he);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 74px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    /* Minimal Top Bar */
+    .topbar {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: rgba(20, 20, 24, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .brand {
+      font-family: var(--font-en);
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #E4E4E7;
+      font-family: var(--font-he);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .btn.active { background: var(--sp-green); color: #121212; border-color: var(--sp-green); font-weight: 900; }
+
+    .editor-controls {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+    body.editor-on .editor-controls { display: flex; }
+
+    .select-font {
+      appearance: none;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #fff;
+      font-family: var(--font-he);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .select-font option { background: #18181B; }
+
+    /* Story Player Mode (Default) */
+    .player-shell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 1320px;
+    }
+
+    .nav-arrow {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+    .nav-arrow:hover { background: var(--sp-green); color: #121212; border-color: var(--sp-green); transform: scale(1.06); }
+
+    body.grid-view .nav-arrow { display: none; }
+
+    .stage {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    body.grid-view .stage {
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .slide-card-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: fadePop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .slide-card-wrap.active-slide { display: flex; }
+    body.grid-view .slide-card-wrap { display: flex; }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .dots-bar {
+      margin-top: 18px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    body.grid-view .dots-bar { display: none; }
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255,255,255,0.22);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dot-btn.active { width: 28px; background: var(--sp-green); }
+
+    /* Slide Base */
+    .slide {
+      position: relative;
+      width: var(--card-w);
+      height: var(--card-h);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      user-select: none;
+    }
+
+    @media (max-width: 480px) {
+      .nav-arrow { display: none; }
+      :root { --card-w: min(92vw, 380px); --card-h: calc(min(92vw, 380px) * 1.776); }
+    }
+
+    .grain {
+      position: absolute; inset: 0; pointer-events: none; z-index: 40; opacity: 0.06; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    .bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+    .story-progress {
+      position: absolute; top: 12px; left: 14px; right: 14px;
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; z-index: 35; pointer-events: none;
+    }
+    .story-seg { height: 3px; border-radius: 99px; background: rgba(0,0,0,0.22); }
+    .story-seg.done { background: rgba(0,0,0,0.7); }
+    .story-seg.active { background: #000; }
+    .dark-bar .story-seg { background: rgba(255,255,255,0.28); }
+    .dark-bar .story-seg.done { background: rgba(255,255,255,0.72); }
+    .dark-bar .story-seg.active { background: #fff; }
+
+    .editable-item { position: relative; z-index: 20; }
+    body.editor-on .editable-item { cursor: grab; }
+    body.editor-on .editable-item:hover { outline: 2px dashed rgba(0,0,0,0.65); outline-offset: 3px; border-radius: 6px; }
+    body.editor-on .dark-bar .editable-item:hover { outline-color: rgba(210,255,0,0.85); }
+
+    .slide-inner {
+      position: relative; z-index: 15; height: 100%; padding: 30px 22px 16px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .top-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sp-pill-black {
+      display: inline-flex; align-items: center; gap: 6px; background: #121212; color: #1ED760;
+      font-family: var(--font-en); font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px; direction: ltr;
+    }
+    .sp-pill-tag {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #121212; color: #fff; border: 2px solid #121212;
+      font-size: 20px; line-height: 1; width: 40px; height: 40px; border-radius: 50%;
+      box-shadow: 3px 3px 0 rgba(0,0,0,0.28);
+    }
+    .sp-footer {
+      display: flex; align-items: center; justify-content: space-between; width: 100%;
+      padding-top: 4px; font-family: var(--font-en); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; direction: ltr;
+    }
+
+    .media-frame {
+      position: relative; width: 100%; height: 230px; border-radius: 16px; overflow: hidden;
+      background: #121212; border: 3px solid #121212; box-shadow: 7px 7px 0 #121212;
+    }
+    .media-frame img, .media-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* Slide 0 */
+    .slide-0 { background: #121212; color: #fff; }
+    .cover-photo-full { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; z-index: 1; }
+    .cover-scrim { position: absolute; inset: 0; z-index: 3; background: linear-gradient(180deg, rgba(18,18,18,0.72) 0%, rgba(18,18,18,0.08) 32%, rgba(18,18,18,0.14) 56%, rgba(18,18,18,0.92) 86%, rgba(18,18,18,0.98) 100%); pointer-events: none; }
+    .s0-title-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-bottom: 6px; }
+    .s0-year-tag { align-self: flex-start; background: #1ED760; color: #121212; font-family: var(--font-en); font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; direction: ltr; }
+    .s0-big-title { font-family: var(--font-en); font-size: 56px; font-weight: 700; line-height: 0.92; letter-spacing: -0.04em; color: #fff; direction: ltr; text-align: right; text-shadow: 0 6px 24px rgba(0,0,0,0.65); }
+    .s0-big-title span { color: #1ED760; }
+    .s0-sub { font-size: 19px; font-weight: 800; line-height: 1.25; color: #F4F4F5; }
+
+    /* Slide 1 */
+    .slide-1 { background: #1ED760; color: #121212; }
+    .s1-stat-card { background: #121212; color: #fff; border-radius: 18px; padding: 15px 18px 16px; box-shadow: 7px 7px 0 rgba(18,18,18,0.22); display: flex; flex-direction: column; gap: 5px; }
+    .s1-num-row { display: flex; align-items: baseline; gap: 8px; line-height: 0.9; }
+    .s1-giant-num { font-family: var(--font-en); font-size: 74px; font-weight: 700; letter-spacing: -0.05em; color: #1ED760; direction: ltr; }
+    .s1-giant-unit { font-size: 28px; font-weight: 900; color: #D2FF00; }
+    .s1-headline { font-size: 22px; font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; }
+    .s1-bar-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: #A1A1AA; font-family: var(--font-en); direction: ltr; margin-top: 4px; }
+    .s1-bar-track { width: 100%; height: 9px; background: #2A2A2A; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .s1-bar-fill { width: 80%; height: 100%; background: linear-gradient(90deg, #1ED760, #D2FF00); border-radius: 999px; }
+
+    /* Slide 2 */
+    .slide-2 { background: #FFC800; color: #121212; }
+    .s2-headline { font-size: 38px; font-weight: 900; line-height: 0.98; letter-spacing: -0.03em; }
+    .s2-video-box { height: 168px; transform: rotate(1deg); box-shadow: 7px 7px 0 #FF3B9A; }
+    .s2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .s2-tile { background: #121212; color: #fff; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; border: 2px solid #121212; }
+    .s2-tile.pink { background: #FF3B9A; color: #121212; }
+    .s2-tile.orange { background: #FF5500; color: #fff; }
+    .s2-tile.white { background: #fff; color: #121212; }
+    .s2-tile-num { font-family: var(--font-en); font-size: 28px; font-weight: 700; line-height: 0.95; direction: ltr; text-align: right; }
+    .s2-tile.dark .s2-tile-num { color: #FFC800; }
+    .s2-tile-label { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+    .s2-sticker { align-self: center; background: #121212; color: #FFC800; border-radius: 999px; padding: 8px 22px; font-size: 21px; font-weight: 900; transform: rotate(-1.5deg); box-shadow: 5px 5px 0 #FF5500; }
+
+    /* Slide 3 */
+    .slide-3 { background: #234BFF; color: #fff; }
+    .s3-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .s3-headline { font-size: 34px; font-weight: 900; line-height: 1.02; color: #fff; letter-spacing: -0.03em; text-shadow: 4px 4px 0 #121212; }
+    .logo-slot { width: 116px; height: 54px; border-radius: 12px; background: #fff; border: 2.5px solid #121212; box-shadow: 4px 4px 0 #121212; overflow: hidden; flex-shrink: 0; padding: 2px; }
+    .logo-slot img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+    .s3-hero-block { background: #D2FF00; color: #121212; border: 3px solid #121212; box-shadow: 6px 6px 0 #121212; border-radius: 16px; padding: 13px 15px; display: flex; flex-direction: column; gap: 3px; transform: rotate(-1deg); }
+    .s3-hero-row { display: flex; align-items: baseline; gap: 10px; }
+    .s3-hero-num { font-family: var(--font-en); font-size: 52px; font-weight: 700; line-height: 0.9; direction: ltr; }
+    .s3-hero-chip { background: #121212; color: #D2FF00; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+    .s3-hero-text { font-size: 15.5px; font-weight: 900; line-height: 1.24; }
+    .s3-bars { display: flex; flex-direction: column; gap: 7px; }
+    .genre-bar { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 9px 13px; border-radius: 999px; border: 2.5px solid #121212; box-shadow: 4px 4px 0 #121212; font-size: 14.5px; font-weight: 900; color: #121212; }
+    .bar-rank { font-family: var(--font-en); font-size: 12px; font-weight: 700; background: #121212; color: #fff; padding: 2px 8px; border-radius: 999px; direction: ltr; flex-shrink: 0; }
+    .gb-1 { background: #FF3B9A; width: 100%; } .gb-2 { background: #FFC800; width: 95%; } .gb-3 { background: #D6B4FC; width: 90%; } .gb-4 { background: #1ED760; width: 97%; } .gb-5 { background: #FFFFFF; width: 86%; }
+
+    /* Slide 4 */
+    .slide-4 { background: #FF3B9A; color: #121212; }
+    .s4-headline { font-size: 30px; font-weight: 900; line-height: 1.06; color: #121212; letter-spacing: -0.025em; }
+    .s4-photo-frame { height: 175px; transform: rotate(-1.2deg); }
+    .s4-info-card { background: #fff; color: #121212; border: 2.5px solid #121212; box-shadow: 5px 5px 0 #121212; border-radius: 15px; padding: 11px 13px; font-size: 13.5px; font-weight: 800; line-height: 1.32; }
+    .s4-next-card { background: #121212; color: #fff; border-radius: 15px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px; }
+    .s4-next-title { font-size: 12px; font-weight: 900; color: #D2FF00; }
+    .s4-school-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .school-chip { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+
+    /* Slide 5 */
+    .slide-5 { background: #141416; color: #fff; }
+    .s5-headline { font-size: 33px; font-weight: 900; line-height: 1.04; color: #fff; }
+    .s5-photo-frame { height: 225px; transform: rotate(1deg); border-color: #D2FF00; box-shadow: 7px 7px 0 #D2FF00; }
+    .s5-stat { background: #D2FF00; color: #121212; border-radius: 14px; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .s5-stat-num { font-family: var(--font-en); font-size: 28px; font-weight: 700; direction: ltr; }
+    .s5-stat-lbl { font-size: 15px; font-weight: 900; }
+    .s5-body-card { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 11px 13px; font-size: 14px; font-weight: 700; line-height: 1.35; color: #F4F4F5; }
+
+    /* Slide 6 */
+    .slide-6 { background: #FF2E2E; color: #121212; }
+    .s6-headline { font-size: 31px; font-weight: 900; line-height: 1.04; color: #fff; text-shadow: 3px 3px 0 #121212; }
+    .ba-label { position: absolute; top: 10px; z-index: 6; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 900; border: 2px solid #121212; pointer-events: none; }
+    .ba-label.before { right: 10px; background: #FF2E2E; color: #fff; }
+    .ba-label.after { left: 10px; background: #1ED760; color: #121212; }
+    .s6-caption { background: #121212; color: #fff; border-radius: 15px; padding: 12px 14px; font-size: 14px; font-weight: 800; line-height: 1.34; }
+    .s6-caption .hl { color: #D2FF00; }
+
+    /* Slide 7 */
+    .slide-7 { background: #121212; color: #fff; }
+    .s7-headline { font-size: 32px; font-weight: 900; line-height: 1.04; color: #fff; }
+    .s7-photo-frame { height: 265px; transform: rotate(-1.2deg); border-color: #1ED760; box-shadow: 7px 7px 0 #1ED760; }
+    .s7-date-pill { display: inline-flex; background: #1ED760; color: #121212; font-family: var(--font-en); font-size: 16px; font-weight: 700; padding: 5px 14px; border-radius: 999px; align-self: flex-start; direction: ltr; }
+    .s7-body-card { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(30,215,96,0.45); border-radius: 15px; padding: 12px 14px; font-size: 15px; font-weight: 700; line-height: 1.38; color: #F4F4F5; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <span class="brand">2026 WRAPPED • ASAF ZAMIR</span>
+    <button class="btn active" id="btnStoryMode">תצוגת סטורי</button>
+    <button class="btn" id="btnGridMode">כל 8 השקפים</button>
+    <button class="btn" id="btnEditMode">מצב עריכה</button>
+    <div class="editor-controls">
+      <select class="select-font" id="fontSel">
+        <option value="'Heebo', sans-serif">Heebo Black</option>
+        <option value="'IBM Plex Sans Hebrew', sans-serif">IBM Plex</option>
+        <option value="'Noto Sans Hebrew', sans-serif">Noto Sans</option>
+        <option value="'Assistant', sans-serif">Assistant</option>
+      </select>
+      <button class="btn" id="btnExportCur">הורד PNG</button>
+    </div>
+  </header>
+
+  <div class="player-shell">
+    <button class="nav-arrow" id="btnPrev" aria-label="הקודם">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <main class="stage" id="stage">
+
+      <!-- SLIDE 0: COVER -->
+      <div class="slide-card-wrap active-slide" data-idx="0">
+        <div class="slide slide-0 dark-bar" id="slide0">
+          <img class="cover-photo-full" src="assets-wrapped-2026/cover-2026.jpg" alt="שער" />
+          <div class="cover-scrim"></div><div class="grain"></div>
+          <div class="story-progress"><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="background:rgba(18,18,18,0.85);"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#D2FF00;">✨</div></div>
+            <div class="s0-title-wrap">
+              <div class="s0-year-tag editable-item">TEL AVIV-YAFO</div>
+              <h1 class="s0-big-title editable-item">2026<br><span>Wrapped</span></h1>
+              <div class="s0-sub editable-item">השנה שלנו בעיר, בבית ובמדינה</div>
+            </div>
+            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>ASAF ZAMIR</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 1: BIKES -->
+      <div class="slide-card-wrap" data-idx="1">
+        <div class="slide slide-1" id="slide1">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
+            <path d="M-40 165 C 85 45, 225 255, 420 95" stroke="#121212" stroke-width="44" opacity="0.12"/>
+            <path d="M-40 245 C 85 125, 225 335, 420 175" stroke="#D2FF00" stroke-width="26" opacity="0.72"/>
+            <path d="M-50 475 C 95 360, 240 570, 430 420" stroke="#121212" stroke-width="58" opacity="0.14"/>
+          </svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#D2FF00;">🚲</div></div>
+            <div class="media-frame editable-item" style="transform:rotate(-1.4deg);"><img src="assets-wrapped-2026/asaf-bike.webp" alt="אופניים" /></div>
+            <div class="s1-stat-card editable-item">
+              <div class="s1-num-row"><span class="s1-giant-num">200</span><span class="s1-giant-unit">ק"מ</span></div>
+              <h2 class="s1-headline">של שבילי אופניים סלולים, בדרך ל-250 ק"מ</h2>
+              <div class="s1-bar-meta"><span>2026 MILESTONE</span><span>200 / 250 KM</span></div>
+              <div class="s1-bar-track"><div class="s1-bar-fill"></div></div>
+            </div>
+            <div class="sp-footer editable-item" style="color:#121212;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: LIGHTS -->
+      <div class="slide-card-wrap" data-idx="2">
+        <div class="slide slide-2" id="slide2">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
+            <circle cx="340" cy="60" r="185" fill="#FF5500" opacity="0.28"/><circle cx="340" cy="60" r="120" fill="#FF3B9A" opacity="0.32"/>
+          </svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="color:#FFC800;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF3B9A;">🕎</div></div>
+            <h2 class="s2-headline editable-item">אורות תל אביב-יפו</h2>
+            <div class="media-frame s2-video-box editable-item"><video src="assets-wrapped-2026/tlv-lights.mp4" loop muted playsinline autoplay></video></div>
+            <div class="s2-grid">
+              <div class="s2-tile dark editable-item"><div class="s2-tile-num">120,000</div><div class="s2-tile-label">מבקרים ביריד</div></div>
+              <div class="s2-tile pink editable-item"><div class="s2-tile-num">32</div><div class="s2-tile-label">חנוכיות מוארות</div></div>
+              <div class="s2-tile orange editable-item"><div class="s2-tile-num">16</div><div class="s2-tile-label">דוכני מזון</div></div>
+              <div class="s2-tile white editable-item"><div class="s2-tile-num">20</div><div class="s2-tile-label">דוכני אמנות</div></div>
+            </div>
+            <div class="s2-sticker editable-item">מלא מלא אור</div>
+            <div class="sp-footer editable-item" style="color:#121212;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: YOTER LACHINUCH -->
+      <div class="slide-card-wrap" data-idx="3">
+        <div class="slide slide-3 dark-bar" id="slide3">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
+            <circle cx="40" cy="110" r="150" fill="#FF3B9A" opacity="0.34"/><path d="M-30 290 C 90 220, 210 360, 420 250" stroke="#D2FF00" stroke-width="34" opacity="0.24"/>
+          </svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="color:#D2FF00;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF3B9A;">📚</div></div>
+            <div class="s3-head-row editable-item">
+              <h2 class="s3-headline">השקנו את "יותר לחינוך"</h2>
+              <div class="logo-slot"><img src="assets-wrapped-2026/yoter-lachinuch-logo.jpg" alt="לוגו יותר לחינוך" /></div>
+            </div>
+            <div class="s3-hero-block editable-item">
+              <div class="s3-hero-row"><span class="s3-hero-num">550</span><span class="s3-hero-chip">100% עדיפות למורים</span></div>
+              <div class="s3-hero-text">100% עדיפות בכ-550 דירות דיור בר השגה מוקצה למורים</div>
+            </div>
+            <div class="s3-bars">
+              <div class="genre-bar gb-1 editable-item"><span class="bar-rank">#01</span><span>סבסוד תואר שני</span></div>
+              <div class="genre-bar gb-2 editable-item"><span class="bar-rank">#02</span><span>חניות ייעודיות</span></div>
+              <div class="genre-bar gb-3 editable-item"><span class="bar-rank">#03</span><span>שיפוץ חדרי מורים</span></div>
+              <div class="genre-bar gb-4 editable-item"><span class="bar-rank">#04</span><span>פעילויות תרבות מסובסדות</span></div>
+              <div class="genre-bar gb-5 editable-item"><span class="bar-rank">#05</span><span>קדימות בקאנטרי</span></div>
+            </div>
+            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: RONIT ELKABETZ -->
+      <div class="slide-card-wrap" data-idx="4">
+        <div class="slide slide-4" id="slide4">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice"><circle cx="330" cy="100" r="140" fill="#FFC800" opacity="0.4"/></svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="color:#FF3B9A;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FFC800;">🎭</div></div>
+            <h2 class="s4-headline editable-item">נפתח תיכון רונית אלקבץ בכפר שלם</h2>
+            <div class="media-frame s4-photo-frame editable-item"><img src="assets-wrapped-2026/ronit-elkabetz.jpg" alt="תיכון רונית אלקבץ" /></div>
+            <div class="s4-info-card editable-item">ב-1 בספטמבר נפתח בית הספר העל-יסודי למדעים ואמנויות ע"ש רונית אלקבץ, עם מעבדות, חדרי אמנות ואודיטוריום.</div>
+            <div class="s4-next-card editable-item">
+              <div class="s4-next-title">ובתקציב 2027 מקדמים עוד 6 פרויקטי בתי ספר:</div>
+              <div class="s4-school-chips">
+                <span class="school-chip">שולמית אלוני</span><span class="school-chip">מאיר שלו</span><span class="school-chip">סמי מיכאל</span>
+                <span class="school-chip">קמפוס עירוני ח'</span><span class="school-chip">צייטלין</span><span class="school-chip">מתחם חסן ערפה</span>
+              </div>
+            </div>
+            <div class="sp-footer editable-item" style="color:#121212;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: HOMELESSNESS UNIT -->
+      <div class="slide-card-wrap" data-idx="5">
+        <div class="slide slide-5 dark-bar" id="slide5">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice"><circle cx="340" cy="560" r="160" fill="#FF5500" opacity="0.22"/></svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="background:#D2FF00;color:#121212;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF5500;">🏙️</div></div>
+            <h2 class="s5-headline editable-item">הקמנו את יחידת דרי הרחוב</h2>
+            <div class="media-frame s5-photo-frame editable-item"><img src="assets-wrapped-2026/asaf-sela-patrol.jpg?v=3" alt="סיור יחידת סלע" style="object-position:50% 25%;" /></div>
+            <div class="s5-stat editable-item"><div class="s5-stat-lbl">דרי רחוב בטיפול בשנה</div><div class="s5-stat-num">+1,000</div></div>
+            <div class="s5-body-card editable-item">הקמנו יחידה פרואקטיבית חדשה באגף סל"ע שמתמודדת ישירות עם שוהי רחוב, ומרכז יום ייעודי חדש.</div>
+            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 6: IRAN WAR -->
+      <div class="slide-card-wrap" data-idx="6">
+        <div class="slide slide-6 dark-bar" id="slide6">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice"><path d="M-30 560 L 420 440" stroke="#D2FF00" stroke-width="36" opacity="0.22"/></svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="color:#fff;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#D2FF00;">⚡</div></div>
+            <h2 class="s6-headline editable-item">המלחמה עם איראן: איפסו רחובות תוך שעות</h2>
+            <div class="media-frame editable-item" style="height:278px;">
+              <video src="assets-wrapped-2026/iran-before-after-wipe.mp4?v=2" loop muted playsinline autoplay></video>
+              <span class="ba-label before">לפני</span><span class="ba-label after">אחרי</span>
+            </div>
+            <div class="s6-caption editable-item">צוותי התברואה, השפ"ע וההנדסה של עיריית תל אביב-יפו פינו הדף, שברי זכוכית והרס והחזירו את הרחובות לשגרה <span class="hl">תוך שעות ספורות</span>.</div>
+            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 7: EISENKOT FINALE -->
+      <div class="slide-card-wrap" data-idx="7">
+        <div class="slide slide-7 dark-bar" id="slide7">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
+            <circle cx="330" cy="80" r="150" fill="#1ED760" opacity="0.22"/><path d="M-30 510 C 110 430, 230 590, 420 480" stroke="#234BFF" stroke-width="44" opacity="0.32"/>
+          </svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="background:#1ED760;color:#121212;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#234BFF;border-color:#fff;">🇮🇱</div></div>
+            <div class="s7-date-pill editable-item">2027</div>
+            <h2 class="s7-headline editable-item">וסוף סוף, אפשר לחזור לנשום.</h2>
+            <div class="media-frame s7-photo-frame editable-item"><img src="assets-wrapped-2026/asaf-eisenkot.jpg?v=3" alt="אסף וגדי איזנקוט" style="object-position:50% 6%;" /></div>
+            <div class="s7-body-card editable-item">השנה הזאת מתחילה מצויין, והטוב עוד לפנינו.<br><strong style="color:#1ED760;font-size:18px;display:inline-block;margin-top:4px;">שנה טובה.</strong></div>
+            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <button class="nav-arrow" id="btnNext" aria-label="הבא">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+  </div>
+
+  <div class="dots-bar" id="dotsBar"></div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide-card-wrap'));
+    const dotsBar = document.getElementById('dotsBar');
+    let cur = 0;
+
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.className = 'dot-btn' + (i === 0 ? ' active' : '');
+      b.addEventListener('click', () => go(i));
+      dotsBar.appendChild(b);
+    });
+
+    function go(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle('active-slide', idx === cur));
+      Array.from(dotsBar.children).forEach((d, idx) => d.classList.toggle('active', idx === cur));
+    }
+
+    document.getElementById('btnNext').addEventListener('click', () => go(cur + 1));
+    document.getElementById('btnPrev').addEventListener('click', () => go(cur - 1));
+    document.addEventListener('keydown', (e) => {
+      if (document.body.classList.contains('editor-on') || document.body.classList.contains('grid-view')) return;
+      if (e.key === 'ArrowLeft') go(cur + 1);
+      if (e.key === 'ArrowRight') go(cur - 1);
+    });
+
+    // Swipe on mobile
+    let sx = 0;
+    document.getElementById('stage').addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    document.getElementById('stage').addEventListener('touchend', (e) => {
+      if (document.body.classList.contains('grid-view') || document.body.classList.contains('editor-on')) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 45) go(dx < 0 ? cur - 1 : cur + 1);
+    }, { passive: true });
+
+    // Story vs Grid mode
+    const btnStory = document.getElementById('btnStoryMode');
+    const btnGrid = document.getElementById('btnGridMode');
+    btnStory.addEventListener('click', () => {
+      document.body.classList.remove('grid-view');
+      btnStory.classList.add('active'); btnGrid.classList.remove('active');
+    });
+    btnGrid.addEventListener('click', () => {
+      document.body.classList.add('grid-view');
+      btnGrid.classList.add('active'); btnStory.classList.remove('active');
+    });
+
+    // Editor Mode (click-to-edit, drag, Alt+Click delete, font, PNG export)
+    let editOn = false;
+    const btnEdit = document.getElementById('btnEditMode');
+    btnEdit.addEventListener('click', () => {
+      editOn = !editOn;
+      document.body.classList.toggle('editor-on', editOn);
+      btnEdit.classList.toggle('active', editOn);
+      document.querySelectorAll('.editable-item').forEach(el => {
+        el.setAttribute('contenteditable', editOn ? 'true' : 'false');
+      });
+    });
+
+    document.getElementById('fontSel').addEventListener('change', (e) => {
+      document.documentElement.style.setProperty('--font-he', e.target.value);
+    });
+
+    document.querySelectorAll('.editable-item').forEach(item => {
+      item.dataset.tx = '0'; item.dataset.ty = '0';
+      item.addEventListener('click', (e) => {
+        if (!editOn || !e.altKey) return;
+        e.preventDefault(); e.stopPropagation();
+        item.style.display = 'none';
+      });
+      let drag = false, moved = false, x0 = 0, y0 = 0, ox = 0, oy = 0;
+      item.addEventListener('pointerdown', (e) => {
+        if (!editOn || e.altKey || (document.activeElement === item)) return;
+        drag = true; moved = false; x0 = e.clientX; y0 = e.clientY;
+        ox = parseFloat(item.dataset.tx) || 0; oy = parseFloat(item.dataset.ty) || 0;
+        item.setPointerCapture(e.pointerId);
+      });
+      item.addEventListener('pointermove', (e) => {
+        if (!drag) return;
+        const dx = e.clientX - x0, dy = e.clientY - y0;
+        if (!moved && Math.hypot(dx, dy) < 5) return;
+        moved = true;
+        item.dataset.tx = ox + dx; item.dataset.ty = oy + dy;
+        item.style.transform = `translate3d(${ox + dx}px, ${oy + dy}px, 0)`;
+      });
+      item.addEventListener('pointerup', () => { drag = false; });
+    });
+
+    document.getElementById('btnExportCur').addEventListener('click', async () => {
+      const node = document.getElementById(`slide${cur}`);
+      const url = await htmlToImage.toPng(node, { pixelRatio: 3, cacheBust: true });
+      const a = document.createElement('a');
+      a.download = `asaf-wrapped-slide-${cur}.png`;
+      a.href = url; a.click();
+    });
+  </script>
+</body>
+</html>
