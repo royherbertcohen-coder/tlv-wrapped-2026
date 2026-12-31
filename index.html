@@ -232,7 +232,7 @@
 
     .story-progress {
       position: absolute; top: 12px; left: 14px; right: 14px;
-      display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; z-index: 35; pointer-events: none;
+      display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; z-index: 35; pointer-events: none;
     }
     .story-seg { height: 3px; border-radius: 99px; background: rgba(0,0,0,0.22); }
     .story-seg.done { background: rgba(0,0,0,0.7); }
@@ -296,7 +296,7 @@
     /* Slide 2 */
     .slide-2 { background: #FFC800; color: #121212; }
     .s2-headline { font-size: 32px; font-weight: 900; line-height: 0.98; letter-spacing: -0.03em; }
-    .s2-video-box { height: 142px; transform: rotate(0.8deg); box-shadow: 7px 7px 0 #FF3B9A; }
+    .s2-video-box { height: 142px; transform: none; box-shadow: 7px 7px 0 #FF3B9A; }
     .s2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .s2-tile { background: #121212; color: #fff; border-radius: 13px; padding: 7px 11px; display: flex; flex-direction: column; border: 2px solid #121212; }
     .s2-tile.pink { background: #FF3B9A; color: #121212; }
@@ -322,6 +322,26 @@
     .genre-bar { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 6px 12px; border-radius: 999px; border: 2.5px solid #121212; box-shadow: 4px 4px 0 #121212; font-size: 13.5px; font-weight: 900; color: #121212; }
     .bar-rank { font-family: var(--font-en); font-size: 11.5px; font-weight: 700; background: #121212; color: #fff; padding: 2px 8px; border-radius: 999px; direction: ltr; flex-shrink: 0; }
     .gb-1 { background: #FF3B9A; width: 100%; } .gb-2 { background: #FFC800; width: 95%; } .gb-3 { background: #D6B4FC; width: 90%; } .gb-4 { background: #1ED760; width: 97%; } .gb-5 { background: #FFFFFF; width: 86%; }
+
+    /* Slide 3 (Teachers #2: Personal Package & Career) */
+    .slide-teachers2 { background: #121212; color: #fff; }
+    .st2-headline { font-size: 28px; font-weight: 900; line-height: 1.04; color: #fff; letter-spacing: -0.025em; }
+    .st2-card {
+      border-radius: 16px; padding: 11px 14px; border: 2.5px solid #121212;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .st2-card.lime { background: #D2FF00; color: #121212; box-shadow: 6px 6px 0 #234BFF; }
+    .st2-card.blue { background: #234BFF; color: #FFFFFF; box-shadow: 6px 6px 0 #FF3B9A; }
+    .st2-card-title { font-size: 14.5px; font-weight: 900; display: flex; align-items: center; justify-content: space-between; }
+    .st2-badge { font-size: 11px; font-weight: 800; background: #121212; color: #D2FF00; padding: 2px 9px; border-radius: 999px; }
+    .st2-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .st2-chip {
+      font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
+      background: rgba(18, 18, 18, 0.12); color: #121212; border: 1.5px solid rgba(18, 18, 18, 0.28);
+    }
+    .st2-card.blue .st2-chip {
+      background: rgba(255, 255, 255, 0.14); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.3);
+    }
 
     /* Slide 4 */
     .slide-4 { background: #FF3B9A; color: #121212; }
@@ -388,7 +408,7 @@
   <header class="topbar">
     <span class="brand">2026 WRAPPED • ASAF ZAMIR</span>
     <button class="btn active" id="btnStoryMode">תצוגת סטורי</button>
-    <button class="btn" id="btnGridMode">כל 10 השקפים</button>
+    <button class="btn" id="btnGridMode">כל 11 השקפים</button>
     <a class="btn btn-dl" id="btnDownloadCurrent" href="downloads/00-cover.png" download="00-cover.png">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span id="dlLabel">הורד PNG</span>
@@ -430,62 +450,32 @@
         </div>
       </div>
 
-      <!-- SLIDE 1: BIKES -->
+      <!-- SLIDE 1: EISENKOT (MOVED TO #2) -->
       <div class="slide-card-wrap" data-idx="1">
-        <div class="slide slide-1" id="slide1">
+        <div class="slide slide-7 dark-bar" id="slide1">
           <div class="grain"></div>
           <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
-            <path d="M-40 165 C 85 45, 225 255, 420 95" stroke="#121212" stroke-width="44" opacity="0.12"/>
-            <path d="M-40 245 C 85 125, 225 335, 420 175" stroke="#D2FF00" stroke-width="26" opacity="0.72"/>
-            <path d="M-50 475 C 95 360, 240 570, 430 420" stroke="#121212" stroke-width="58" opacity="0.14"/>
+            <circle cx="330" cy="80" r="150" fill="#1ED760" opacity="0.22"/><path d="M-30 510 C 110 430, 230 590, 420 480" stroke="#234BFF" stroke-width="44" opacity="0.32"/>
           </svg>
           <div class="story-progress"><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
           <div class="slide-inner">
-            <div class="top-header editable-item"><div class="sp-pill-black"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#D2FF00;">🚲</div></div>
-            <div class="media-frame editable-item" style="transform:rotate(-1.4deg);"><video src="assets-wrapped-2026/asaf-bike-triptych.mp4" loop muted playsinline autoplay></video></div>
-            <div class="s1-stat-card editable-item">
-              <div class="s1-num-row"><span class="s1-giant-num">200</span><span class="s1-giant-unit">ק"מ</span></div>
-              <h2 class="s1-headline">של שבילי אופניים סלולים, בדרך ל-250 ק"מ</h2>
-              <div class="s1-bar-meta"><span>2026 MILESTONE</span><span>200 / 250 KM</span></div>
-              <div class="s1-bar-track"><div class="s1-bar-fill"></div></div>
-            </div>
-            <div class="sp-footer editable-item" style="color:#121212;"><span>2026 WRAPPED</span><span>#2026</span></div>
+            <div class="top-header editable-item"><div class="sp-pill-black" style="background:#1ED760;color:#121212;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#234BFF;border-color:#fff;">🇮🇱</div></div>
+            <h2 class="s7-headline editable-item">החלפנו את הממשלה הנוראית בתולדות המדינה.</h2>
+            <div class="media-frame s7-photo-frame editable-item"><img src="assets-wrapped-2026/asaf-eisenkot.jpg?v=4" alt="אסף וגדי איזנקוט" style="object-position:50% 14%;" /></div>
+            <div class="s7-body-card editable-item" style="text-align:center;"><strong style="color:#1ED760;font-size:20px;">סוף סוף אפשר לנשום.</strong></div>
+            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
           </div>
         </div>
       </div>
 
-      <!-- SLIDE 2: LIGHTS -->
+      <!-- SLIDE 2: YOTER LACHINUCH (TEACHERS #1 -> POSITION #3) -->
       <div class="slide-card-wrap" data-idx="2">
-        <div class="slide slide-2" id="slide2">
-          <div class="grain"></div>
-          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
-            <circle cx="340" cy="60" r="185" fill="#FF5500" opacity="0.28"/><circle cx="340" cy="60" r="120" fill="#FF3B9A" opacity="0.32"/>
-          </svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
-          <div class="slide-inner">
-            <div class="top-header editable-item"><div class="sp-pill-black" style="color:#FFC800;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF3B9A;">🕎</div></div>
-            <h2 class="s2-headline editable-item">אורות תל אביב-יפו</h2>
-            <div class="media-frame s2-video-box editable-item"><video src="assets-wrapped-2026/tlv-lights.mp4?v=2" loop muted playsinline autoplay preload="auto"></video></div>
-            <div class="s2-grid">
-              <div class="s2-tile dark editable-item"><div class="s2-tile-num">120,000</div><div class="s2-tile-label">מבקרים ביריד</div></div>
-              <div class="s2-tile pink editable-item"><div class="s2-tile-num">32</div><div class="s2-tile-label">חנוכיות מוארות</div></div>
-              <div class="s2-tile orange editable-item"><div class="s2-tile-num">16</div><div class="s2-tile-label">דוכני מזון</div></div>
-              <div class="s2-tile white editable-item"><div class="s2-tile-num">20</div><div class="s2-tile-label">דוכני אמנות</div></div>
-            </div>
-            <div class="s2-sticker editable-item">מלא מלא אור</div>
-            <div class="sp-footer editable-item" style="color:#121212;"><span>2026 WRAPPED</span><span>#2026</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SLIDE 3: YOTER LACHINUCH -->
-      <div class="slide-card-wrap" data-idx="3">
-        <div class="slide slide-3 dark-bar" id="slide3">
+        <div class="slide slide-3 dark-bar" id="slide2">
           <div class="grain"></div>
           <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
             <circle cx="40" cy="110" r="150" fill="#FF3B9A" opacity="0.34"/><path d="M-30 290 C 90 220, 210 360, 420 250" stroke="#D2FF00" stroke-width="34" opacity="0.24"/>
           </svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
           <div class="slide-inner">
             <div class="top-header editable-item"><div class="sp-pill-black" style="color:#D2FF00;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF3B9A;">📚</div></div>
             <div class="s3-head-row editable-item">
@@ -508,12 +498,99 @@
         </div>
       </div>
 
-      <!-- SLIDE 4: RONIT ELKABETZ -->
+      <!-- SLIDE 3: TEACHERS #2 (PERSONAL PACKAGE & CAREER -> POSITION #4) -->
+      <div class="slide-card-wrap" data-idx="3">
+        <div class="slide slide-teachers2 dark-bar" id="slide3">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
+            <circle cx="345" cy="95" r="140" fill="#234BFF" opacity="0.32"/>
+            <path d="M-30 500 C 110 420, 230 570, 420 470" stroke="#D2FF00" stroke-width="34" opacity="0.18"/>
+          </svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="background:#D2FF00;color:#121212;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#234BFF;border-color:#fff;">🍎</div></div>
+            <h2 class="st2-headline editable-item">המעטפת המלאה למורים וגננות</h2>
+            <div class="st2-card lime editable-item">
+              <div class="st2-card-title"><span>מעטפת אישית</span><span class="st2-badge">מיליוני ₪ בשנה</span></div>
+              <div class="st2-chips">
+                <span class="st2-chip">פתרונות תחבורה לעיר וממנה</span>
+                <span class="st2-chip">חנייה ייעודית במוסדות חינוך</span>
+                <span class="st2-chip">שיפוץ וחדרי מורים חדשים</span>
+                <span class="st2-chip">כניסות מסובסדות לקאנטרים</span>
+                <span class="st2-chip">קהילות חינוכיות</span>
+                <span class="st2-chip">ליווי פסיכולוגי אישי וקהילתי</span>
+                <span class="st2-chip">"דיגיתל למורים"</span>
+              </div>
+            </div>
+            <div class="st2-card blue editable-item">
+              <div class="st2-card-title"><span>פיתוח מקצועי וקריירה</span></div>
+              <div class="st2-chips">
+                <span class="st2-chip">מלגות לתארים מתקדמים</span>
+                <span class="st2-chip">ייעוץ קריירה וייעוץ שכר</span>
+                <span class="st2-chip">הכשרות מקצועיות</span>
+                <span class="st2-chip">משלחות מקצועיות לחו"ל</span>
+                <span class="st2-chip">מסלולי התפתחות עירוניים</span>
+              </div>
+            </div>
+            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: BIKES -->
       <div class="slide-card-wrap" data-idx="4">
-        <div class="slide slide-4" id="slide4">
+        <div class="slide slide-1" id="slide4">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
+            <path d="M-40 165 C 85 45, 225 255, 420 95" stroke="#121212" stroke-width="44" opacity="0.12"/>
+            <path d="M-40 245 C 85 125, 225 335, 420 175" stroke="#D2FF00" stroke-width="26" opacity="0.72"/>
+            <path d="M-50 475 C 95 360, 240 570, 430 420" stroke="#121212" stroke-width="58" opacity="0.14"/>
+          </svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#D2FF00;">🚲</div></div>
+            <div class="media-frame editable-item"><video src="assets-wrapped-2026/asaf-bike-triptych.mp4" loop muted playsinline autoplay></video></div>
+            <div class="s1-stat-card editable-item">
+              <div class="s1-num-row"><span class="s1-giant-num">200</span><span class="s1-giant-unit">ק"מ</span></div>
+              <h2 class="s1-headline">של שבילי אופניים סלולים, בדרך ל-250 ק"מ</h2>
+              <div class="s1-bar-meta"><span>2026 MILESTONE</span><span>200 / 250 KM</span></div>
+              <div class="s1-bar-track"><div class="s1-bar-fill"></div></div>
+            </div>
+            <div class="sp-footer editable-item" style="color:#121212;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 5: LIGHTS -->
+      <div class="slide-card-wrap" data-idx="5">
+        <div class="slide slide-2" id="slide5">
+          <div class="grain"></div>
+          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
+            <circle cx="340" cy="60" r="185" fill="#FF5500" opacity="0.28"/><circle cx="340" cy="60" r="120" fill="#FF3B9A" opacity="0.32"/>
+          </svg>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-inner">
+            <div class="top-header editable-item"><div class="sp-pill-black" style="color:#FFC800;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF3B9A;">🕎</div></div>
+            <h2 class="s2-headline editable-item">אורות תל אביב-יפו</h2>
+            <div class="media-frame s2-video-box editable-item"><video src="assets-wrapped-2026/tlv-lights.mp4?v=2" loop muted playsinline autoplay preload="auto"></video></div>
+            <div class="s2-grid">
+              <div class="s2-tile dark editable-item"><div class="s2-tile-num">120,000</div><div class="s2-tile-label">מבקרים ביריד</div></div>
+              <div class="s2-tile pink editable-item"><div class="s2-tile-num">32</div><div class="s2-tile-label">חנוכיות מוארות</div></div>
+              <div class="s2-tile orange editable-item"><div class="s2-tile-num">16</div><div class="s2-tile-label">דוכני מזון</div></div>
+              <div class="s2-tile white editable-item"><div class="s2-tile-num">20</div><div class="s2-tile-label">דוכני אמנות</div></div>
+            </div>
+            <div class="s2-sticker editable-item">מלא מלא אור</div>
+            <div class="sp-footer editable-item" style="color:#121212;"><span>2026 WRAPPED</span><span>#2026</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 6: RONIT ELKABETZ -->
+      <div class="slide-card-wrap" data-idx="6">
+        <div class="slide slide-4" id="slide6">
           <div class="grain"></div>
           <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice"><circle cx="330" cy="100" r="140" fill="#FFC800" opacity="0.4"/></svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
           <div class="slide-inner">
             <div class="top-header editable-item"><div class="sp-pill-black" style="color:#FF3B9A;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FFC800;">🎭</div></div>
             <h2 class="s4-headline editable-item">נפתח תיכון רונית אלקבץ בכפר שלם</h2>
@@ -531,12 +608,12 @@
         </div>
       </div>
 
-      <!-- SLIDE 5: HOMELESSNESS UNIT -->
-      <div class="slide-card-wrap" data-idx="5">
-        <div class="slide slide-5 dark-bar" id="slide5">
+      <!-- SLIDE 7: HOMELESSNESS UNIT -->
+      <div class="slide-card-wrap" data-idx="7">
+        <div class="slide slide-5 dark-bar" id="slide7">
           <div class="grain"></div>
           <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice"><circle cx="340" cy="560" r="160" fill="#FF5500" opacity="0.22"/></svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
           <div class="slide-inner">
             <div class="top-header editable-item"><div class="sp-pill-black" style="background:#D2FF00;color:#121212;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF5500;">🏙️</div></div>
             <h2 class="s5-headline editable-item">הקמנו את יחידת דרי הרחוב</h2>
@@ -548,17 +625,17 @@
         </div>
       </div>
 
-      <!-- SLIDE 6: IRAN WAR -->
-      <div class="slide-card-wrap" data-idx="6">
-        <div class="slide slide-6 dark-bar" id="slide6">
+      <!-- SLIDE 8: IRAN WAR -->
+      <div class="slide-card-wrap" data-idx="8">
+        <div class="slide slide-6 dark-bar" id="slide8">
           <div class="grain"></div>
           <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice"><path d="M-30 560 L 420 440" stroke="#D2FF00" stroke-width="36" opacity="0.22"/></svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div></div>
           <div class="slide-inner">
             <div class="top-header editable-item"><div class="sp-pill-black" style="color:#fff;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#D2FF00;">⚡</div></div>
             <h2 class="s6-headline editable-item">המלחמה עם איראן: איפסו רחובות תוך שעות</h2>
             <div class="media-frame editable-item" style="height:232px;">
-              <video src="assets-wrapped-2026/iran-before-after-wipe.mp4?v=2" loop muted playsinline autoplay></video>
+              <video src="assets-wrapped-2026/iran-before-after-wipe.mp4?v=3" loop muted playsinline autoplay></video>
               <span class="ba-label before">לפני</span><span class="ba-label after">אחרי</span>
             </div>
             <div class="s6-caption editable-item">צוותי התברואה, שיפור פני העיר וההנדסה של העירייה ניקו נזקי הדף, שברי זכוכית והרס והחזירו את הרחובות לשגרה <span class="hl">תוך שעות ספורות</span>.</div>
@@ -567,15 +644,15 @@
         </div>
       </div>
 
-      <!-- SLIDE 7: INTERNSHIP COHORT 11 -->
-      <div class="slide-card-wrap" data-idx="7">
-        <div class="slide slide-intern" id="slide7">
+      <!-- SLIDE 9: INTERNSHIP COHORT 11 -->
+      <div class="slide-card-wrap" data-idx="9">
+        <div class="slide slide-intern" id="slide9">
           <div class="grain"></div>
           <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
             <circle cx="335" cy="95" r="140" fill="#FFC800" opacity="0.38"/>
             <path d="M-30 510 C 100 430, 230 580, 420 470" stroke="#121212" stroke-width="44" opacity="0.1"/>
           </svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div></div>
           <div class="slide-inner">
             <div class="top-header editable-item"><div class="sp-pill-black" style="color:#00D2B8;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FFC800;">🎓</div></div>
             <h2 class="si-headline editable-item">השקנו את מחזור 11 של תוכנית ההתמחות</h2>
@@ -591,16 +668,16 @@
         </div>
       </div>
 
-      <!-- SLIDE 8: BUDGET 2027 -->
-      <div class="slide-card-wrap" data-idx="8">
-        <div class="slide slide-budget dark-bar" id="slide8">
+      <!-- SLIDE 10: BUDGET 2027 -->
+      <div class="slide-card-wrap" data-idx="10">
+        <div class="slide slide-budget dark-bar" id="slide10">
           <div class="grain"></div>
           <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
             <circle cx="340" cy="95" r="145" fill="#FF3B9A" opacity="0.35"/>
             <path d="M-30 500 C 100 420, 230 580, 420 470" stroke="#D2FF00" stroke-width="38" opacity="0.24"/>
             <circle cx="30" cy="620" r="130" fill="#121212" opacity="0.26"/>
           </svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div><div class="story-seg"></div></div>
+          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div></div>
           <div class="slide-inner">
             <div class="top-header editable-item"><div class="sp-pill-black" style="color:#D2FF00;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#D2FF00;">🔜</div></div>
             <h2 class="sb-headline editable-item">קצת ממה שמחכה לנו ב-2027:</h2>
@@ -612,25 +689,6 @@
               <div class="sb-row editable-item"><span class="sb-dot">05</span><span>הרחבת נת"צים ושבילי אופניים, והיערכות לקווים הסגול והירוק של הרכבת הקלה</span></div>
             </div>
             <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>NEXT: 2027</span></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- SLIDE 9: EISENKOT FINALE -->
-      <div class="slide-card-wrap" data-idx="9">
-        <div class="slide slide-7 dark-bar" id="slide9">
-          <div class="grain"></div>
-          <svg class="bg-svg" viewBox="0 0 380 675" fill="none" preserveAspectRatio="xMidYMid slice">
-            <circle cx="330" cy="80" r="150" fill="#1ED760" opacity="0.22"/><path d="M-30 510 C 110 430, 230 590, 420 480" stroke="#234BFF" stroke-width="44" opacity="0.32"/>
-          </svg>
-          <div class="story-progress"><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg active"></div></div>
-          <div class="slide-inner">
-            <div class="top-header editable-item"><div class="sp-pill-black" style="background:#1ED760;color:#121212;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#234BFF;border-color:#fff;">🇮🇱</div></div>
-            <div class="s7-date-pill editable-item">2027</div>
-            <h2 class="s7-headline editable-item">וסוף סוף, אפשר לחזור לנשום.</h2>
-            <div class="media-frame s7-photo-frame editable-item"><img src="assets-wrapped-2026/asaf-eisenkot.jpg?v=4" alt="אסף וגדי איזנקוט" style="object-position:50% 14%;" /></div>
-            <div class="s7-body-card editable-item">השנה הזאת מתחילה מצוין, והטוב עוד לפנינו.<br><strong style="color:#1ED760;font-size:18px;display:inline-block;margin-top:4px;">שנה טובה.</strong></div>
-            <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
           </div>
         </div>
       </div>
@@ -649,7 +707,16 @@
     const dotsBar = document.getElementById('dotsBar');
     let cur = 0;
 
-    slides.forEach((_, i) => {
+    slides.forEach((s, i) => {
+      const bar = s.querySelector('.story-progress');
+      if (bar) {
+        bar.innerHTML = '';
+        for (let k = 0; k < slides.length; k++) {
+          const seg = document.createElement('div');
+          seg.className = 'story-seg' + (k < i ? ' done' : (k === i ? ' active' : ''));
+          bar.appendChild(seg);
+        }
+      }
       const b = document.createElement('button');
       b.className = 'dot-btn' + (i === 0 ? ' active' : '');
       b.addEventListener('click', () => go(i));
@@ -658,15 +725,16 @@
 
     const slideFiles = [
       { file: 'downloads/00-cover.png', name: '00-cover.png', video: false },
-      { file: 'downloads/01-bikes.mp4', name: '01-bikes.mp4', video: true },
-      { file: 'downloads/02-lights.mp4', name: '02-lights.mp4', video: true },
-      { file: 'downloads/03-education.png', name: '03-education.png', video: false },
-      { file: 'downloads/04-ronit-elkabetz.png', name: '04-ronit-elkabetz.png', video: false },
-      { file: 'downloads/05-homelessness.png', name: '05-homelessness.png', video: false },
-      { file: 'downloads/06-iran-before-after.mp4', name: '06-iran-before-after.mp4', video: true },
-      { file: 'downloads/07-internship-11.png', name: '07-internship-11.png', video: false },
-      { file: 'downloads/08-budget-2027.png', name: '08-budget-2027.png', video: false },
-      { file: 'downloads/09-eisenkot.png', name: '09-eisenkot.png', video: false }
+      { file: 'downloads/01-eisenkot.png', name: '01-eisenkot.png', video: false },
+      { file: 'downloads/02-education.png', name: '02-education.png', video: false },
+      { file: 'downloads/03-teachers-package.png', name: '03-teachers-package.png', video: false },
+      { file: 'downloads/04-bikes.mp4', name: '04-bikes.mp4', video: true },
+      { file: 'downloads/05-lights.mp4', name: '05-lights.mp4', video: true },
+      { file: 'downloads/06-ronit-elkabetz.png', name: '06-ronit-elkabetz.png', video: false },
+      { file: 'downloads/07-homelessness.png', name: '07-homelessness.png', video: false },
+      { file: 'downloads/08-iran-before-after.mp4', name: '08-iran-before-after.mp4', video: true },
+      { file: 'downloads/09-internship-11.png', name: '09-internship-11.png', video: false },
+      { file: 'downloads/10-budget-2027.png', name: '10-budget-2027.png', video: false }
     ];
 
     const btnDlCur = document.getElementById('btnDownloadCurrent');
