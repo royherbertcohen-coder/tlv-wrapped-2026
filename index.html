@@ -445,7 +445,7 @@
           <div class="slide-inner">
             <div class="top-header editable-item"><div class="sp-pill-black" style="color:#FFC800;"><span>2026 Wrapped</span></div><div class="sp-pill-tag" style="background:#FF3B9A;">🕎</div></div>
             <h2 class="s2-headline editable-item">אורות תל אביב-יפו</h2>
-            <div class="media-frame s2-video-box editable-item"><video src="assets-wrapped-2026/tlv-lights.mp4" loop muted playsinline autoplay></video></div>
+            <div class="media-frame s2-video-box editable-item"><video src="assets-wrapped-2026/tlv-lights.mp4?v=2" loop muted playsinline autoplay preload="auto"></video></div>
             <div class="s2-grid">
               <div class="s2-tile dark editable-item"><div class="s2-tile-num">120,000</div><div class="s2-tile-label">מבקרים ביריד</div></div>
               <div class="s2-tile pink editable-item"><div class="s2-tile-num">32</div><div class="s2-tile-label">חנוכיות מוארות</div></div>
@@ -541,7 +541,7 @@
               <video src="assets-wrapped-2026/iran-before-after-wipe.mp4?v=2" loop muted playsinline autoplay></video>
               <span class="ba-label before">לפני</span><span class="ba-label after">אחרי</span>
             </div>
-            <div class="s6-caption editable-item">צוותי התברואה, שיפור פני העיר וההנדסה של עיריית תל אביב-יפו ניקו נזקי הדף, שברי זכוכית והרס והחזירו את הרחובות לשגרה <span class="hl">תוך שעות ספורות</span>.</div>
+            <div class="s6-caption editable-item">צוותי התברואה, שיפור פני העיר וההנדסה של העירייה ניקו נזקי הדף, שברי זכוכית והרס והחזירו את הרחובות לשגרה <span class="hl">תוך שעות ספורות</span>.</div>
             <div class="sp-footer editable-item" style="color:#fff;"><span>2026 WRAPPED</span><span>#2026</span></div>
           </div>
         </div>
@@ -638,7 +638,15 @@
 
     function go(i) {
       cur = (i + slides.length) % slides.length;
-      slides.forEach((s, idx) => s.classList.toggle('active-slide', idx === cur));
+      slides.forEach((s, idx) => {
+        const active = idx === cur;
+        s.classList.toggle('active-slide', active);
+        const v = s.querySelector('video');
+        if (v) {
+          if (active) { v.muted = true; v.play().catch(() => {}); }
+          else { v.pause(); }
+        }
+      });
       Array.from(dotsBar.children).forEach((d, idx) => d.classList.toggle('active', idx === cur));
     }
 
