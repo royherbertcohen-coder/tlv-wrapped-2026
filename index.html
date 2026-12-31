@@ -93,6 +93,26 @@
     }
     .btn:hover { background: rgba(255, 255, 255, 0.14); }
     .btn.active { background: var(--sp-green); color: #121212; border-color: var(--sp-green); font-weight: 900; }
+    .btn-dl { background: #1ED760; color: #121212; border-color: #1ED760; font-weight: 900; text-decoration: none; }
+    .btn-dl:hover { background: #2CE66D; color: #121212; }
+    .slide-dl-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+    .slide-dl-pill:hover { background: #1ED760; color: #121212; border-color: #1ED760; }
+    .slide-dl-pill.is-video { border-color: rgba(255, 200, 0, 0.55); color: #FFC800; }
+    .slide-dl-pill.is-video:hover { background: #FFC800; color: #121212; }
+    body.grid-view .slide-dl-pill { display: inline-flex; }
 
     .editor-controls {
       display: none;
@@ -373,6 +393,10 @@
     <span class="brand">2026 WRAPPED • ASAF ZAMIR</span>
     <button class="btn active" id="btnStoryMode">תצוגת סטורי</button>
     <button class="btn" id="btnGridMode">כל 10 השקפים</button>
+    <a class="btn btn-dl" id="btnDownloadCurrent" href="downloads/00-cover.png" download="00-cover.png">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="dlLabel">הורד PNG</span>
+    </a>
     <button class="btn" id="btnEditMode">מצב עריכה</button>
     <div class="editor-controls">
       <select class="select-font" id="fontSel">
@@ -636,6 +660,44 @@
       dotsBar.appendChild(b);
     });
 
+    const slideFiles = [
+      { file: 'downloads/00-cover.png', name: '00-cover.png', video: false },
+      { file: 'downloads/01-bikes.mp4', name: '01-bikes.mp4', video: true },
+      { file: 'downloads/02-lights.mp4', name: '02-lights.mp4', video: true },
+      { file: 'downloads/03-education.png', name: '03-education.png', video: false },
+      { file: 'downloads/04-ronit-elkabetz.png', name: '04-ronit-elkabetz.png', video: false },
+      { file: 'downloads/05-homelessness.png', name: '05-homelessness.png', video: false },
+      { file: 'downloads/06-iran-before-after.mp4', name: '06-iran-before-after.mp4', video: true },
+      { file: 'downloads/07-internship-11.png', name: '07-internship-11.png', video: false },
+      { file: 'downloads/08-budget-2027.png', name: '08-budget-2027.png', video: false },
+      { file: 'downloads/09-eisenkot.png', name: '09-eisenkot.png', video: false }
+    ];
+
+    const btnDlCur = document.getElementById('btnDownloadCurrent');
+    const dlLabel  = document.getElementById('dlLabel');
+
+    // Inject per-slide download pill for Grid View
+    slides.forEach((s, i) => {
+      const info = slideFiles[i];
+      if (!info) return;
+      const a = document.createElement('a');
+      a.className = 'slide-dl-pill' + (info.video ? ' is-video' : '');
+      a.href = info.file;
+      a.download = info.name;
+      a.innerHTML = info.video
+        ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> הורד וידאו MP4`
+        : `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> הורד תמונה PNG`;
+      s.appendChild(a);
+    });
+
+    function updateDlBtn(idx) {
+      const info = slideFiles[idx];
+      if (!info) return;
+      btnDlCur.href = info.file;
+      btnDlCur.download = info.name;
+      dlLabel.textContent = info.video ? 'הורד וידאו MP4' : 'הורד PNG';
+    }
+
     function go(i) {
       cur = (i + slides.length) % slides.length;
       slides.forEach((s, idx) => {
@@ -648,7 +710,9 @@
         }
       });
       Array.from(dotsBar.children).forEach((d, idx) => d.classList.toggle('active', idx === cur));
+      updateDlBtn(cur);
     }
+    updateDlBtn(0);
 
     document.getElementById('btnNext').addEventListener('click', () => go(cur + 1));
     document.getElementById('btnPrev').addEventListener('click', () => go(cur - 1));
